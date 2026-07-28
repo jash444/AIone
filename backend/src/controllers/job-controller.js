@@ -1,4 +1,4 @@
-import { fetchAdzunaJobs } from "../services/jobProviders/adzunaProvider.js";
+import { fetchAdzunaJobs } from "../services/job-providers/adzuna-provider.js";
 
 export const testJobs = async (req, res) => {
   try {

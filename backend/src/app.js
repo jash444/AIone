@@ -1,9 +1,9 @@
 import express from "express";
 import cors from "cors";
 
-import authRoutes from "./routes/authRoutes.js";
-import resumeRoutes from "./routes/resumeRoutes.js";
-import jobRoutes from "./routes/jobRoutes.js";
+import authRoutes from "./routes/auth-routes.js";
+import resumeRoutes from "./routes/resume-routes.js";
+import jobRoutes from "./routes/job-routes.js";
 
 
 const app = express();

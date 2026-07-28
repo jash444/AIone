@@ -1,6 +1,6 @@
-import ResumeData from "../models/ResumeData.js";
-import { extractTextFromPdf } from "../services/resumeParser.js";
-import extractSkills from "../services/extractSkills.js";
+import ResumeData from "../models/resume-data.js";
+import { extractTextFromPdf } from "../services/resume-parser.js";
+import extractSkills from "../services/extract-skills.js";
 
 export const uploadResume = async (req, res) => {
   try {

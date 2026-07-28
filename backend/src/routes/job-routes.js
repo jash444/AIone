@@ -1,5 +1,5 @@
 import express from "express";
-import { testJobs } from "../controllers/jobController.js";
+import { testJobs } from "../controllers/job-controller.js";
 
 const router = express.Router();
 

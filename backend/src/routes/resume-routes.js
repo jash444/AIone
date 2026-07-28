@@ -3,8 +3,8 @@ import fs from "fs";
 import path from "path";
 import multer from "multer";
 
-import authMiddleware from "../middleware/authMiddleware.js";
-import { uploadResume } from "../controllers/resumeController.js";
+import authMiddleware from "../middleware/auth-middleware.js";
+import { uploadResume } from "../controllers/resume-controller.js";
 
 const router = express.Router();
 
