@@ -1,22 +1,22 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
-import { GoogleLogin } from "@react-oauth/google";
-import axios from "axios";
-import { FiLock, FiMail, FiArrowRight } from "react-icons/fi";
+import { GoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
+import { FiLock, FiMail, FiArrowRight } from 'react-icons/fi';
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem('token');
 
     if (token) {
-      navigate("/dashboard");
+      navigate('/dashboard');
     }
   }, [navigate]);
 
@@ -25,20 +25,25 @@ export default function Login() {
 
     try {
       setLoading(true);
-      setErrorMessage("");
+      setErrorMessage('');
 
-      const response = await axios.post("http://localhost:5000/api/auth/login", {
-        email,
-        password,
-      });
+      const response = await axios.post(
+        'http://localhost:5000/api/auth/login',
+        {
+          email,
+          password,
+        }
+      );
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem('token', response.data.token);
+      localStorage.setItem('user', JSON.stringify(response.data.user));
 
-      navigate("/dashboard");
+      navigate('/dashboard');
     } catch (error) {
       console.error(error);
-      setErrorMessage(error.response?.data?.message || "Login failed. Check your credentials.");
+      setErrorMessage(
+        error.response?.data?.message || 'Login failed. Check your credentials.'
+      );
     } finally {
       setLoading(false);
     }
@@ -58,20 +63,25 @@ export default function Login() {
                 Sign in to continue your resume pipeline.
               </h1>
               <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300 sm:text-base">
-                Resume uploads, skill extraction, and job matching all start here. Keep
-                everything in one place and move faster.
+                Resume uploads, skill extraction, and job matching all start
+                here. Keep everything in one place and move faster.
               </p>
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                ["Secure", "JWT protected sessions"],
-                ["Fast", "PDF parsing in one click"],
-                ["Smart", "Skills saved for matching"],
+                ['Secure', 'JWT protected sessions'],
+                ['Fast', 'PDF parsing in one click'],
+                ['Smart', 'Skills saved for matching'],
               ].map(([title, description]) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+                <div
+                  key={title}
+                  className="rounded-2xl border border-white/10 bg-slate-950/35 p-4"
+                >
                   <p className="text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">
+                    {description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -100,7 +110,9 @@ export default function Login() {
 
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Email
+                </span>
                 <div className="relative">
                   <FiMail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -115,7 +127,9 @@ export default function Login() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Password
+                </span>
                 <div className="relative">
                   <FiLock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -134,7 +148,7 @@ export default function Login() {
                 disabled={loading}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3.5 font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
               >
-                {loading ? "Signing in..." : "Login to dashboard"}
+                {loading ? 'Signing in...' : 'Login to dashboard'}
                 {!loading && <FiArrowRight />}
               </button>
             </form>
@@ -151,26 +165,35 @@ export default function Login() {
               <GoogleLogin
                 onSuccess={async (credentialResponse) => {
                   try {
-                    const response = await axios.post("http://localhost:5000/api/auth/google-login", {
-                      credential: credentialResponse.credential,
-                    });
+                    const response = await axios.post(
+                      'http://localhost:5000/api/auth/google-login',
+                      {
+                        credential: credentialResponse.credential,
+                      }
+                    );
 
-                    localStorage.setItem("token", response.data.token);
-                    localStorage.setItem("user", JSON.stringify(response.data.user));
+                    localStorage.setItem('token', response.data.token);
+                    localStorage.setItem(
+                      'user',
+                      JSON.stringify(response.data.user)
+                    );
 
-                    navigate("/dashboard");
+                    navigate('/dashboard');
                   } catch (error) {
                     console.error(error);
-                    setErrorMessage("Google login failed.");
+                    setErrorMessage('Google login failed.');
                   }
                 }}
-                onError={() => setErrorMessage("Google login failed.")}
+                onError={() => setErrorMessage('Google login failed.')}
               />
             </div>
 
             <p className="mt-6 text-center text-sm text-slate-600">
-              Don&apos;t have an account?{" "}
-              <Link to="/register" className="font-semibold text-cyan-700 hover:text-cyan-600">
+              Don&apos;t have an account?{' '}
+              <Link
+                to="/register"
+                className="font-semibold text-cyan-700 hover:text-cyan-600"
+              >
                 Create one
               </Link>
             </p>

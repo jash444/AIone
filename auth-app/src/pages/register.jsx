@@ -1,23 +1,23 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
-import axios from "axios";
-import { FiUser, FiMail, FiLock, FiArrowRight } from "react-icons/fi";
+import axios from 'axios';
+import { FiUser, FiMail, FiLock, FiArrowRight } from 'react-icons/fi';
 
 export default function Register() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem('token');
 
     if (token) {
-      navigate("/dashboard");
+      navigate('/dashboard');
     }
   }, [navigate]);
 
@@ -25,24 +25,24 @@ export default function Register() {
     e.preventDefault();
 
     if (password !== confirmPassword) {
-      setErrorMessage("Passwords do not match.");
+      setErrorMessage('Passwords do not match.');
       return;
     }
 
     try {
       setLoading(true);
-      setErrorMessage("");
+      setErrorMessage('');
 
-      await axios.post("http://localhost:5000/api/auth/register", {
+      await axios.post('http://localhost:5000/api/auth/register', {
         name,
         email,
         password,
       });
 
-      navigate("/");
+      navigate('/');
     } catch (error) {
       console.error(error);
-      setErrorMessage(error.response?.data?.message || "Registration failed.");
+      setErrorMessage(error.response?.data?.message || 'Registration failed.');
     } finally {
       setLoading(false);
     }
@@ -59,19 +59,24 @@ export default function Register() {
             Start with a clean profile and a sharper job search.
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300 sm:text-base">
-            Register once, upload your resume, and keep your parsed profile ready for
-            future matching.
+            Register once, upload your resume, and keep your parsed profile
+            ready for future matching.
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              ["Profile", "Save your account details securely"],
-              ["Resume", "Parse and store PDF uploads"],
-              ["Match", "Connect to jobs later"],
+              ['Profile', 'Save your account details securely'],
+              ['Resume', 'Parse and store PDF uploads'],
+              ['Match', 'Connect to jobs later'],
             ].map(([title, description]) => (
-              <div key={title} className="rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+              <div
+                key={title}
+                className="rounded-2xl border border-white/10 bg-slate-950/35 p-4"
+              >
                 <p className="text-sm font-semibold text-white">{title}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-300">
+                  {description}
+                </p>
               </div>
             ))}
           </div>
@@ -99,7 +104,9 @@ export default function Register() {
 
             <form onSubmit={handleRegister} className="mt-6 space-y-4">
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Full name</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Full name
+                </span>
                 <div className="relative">
                   <FiUser className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -114,7 +121,9 @@ export default function Register() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Email
+                </span>
                 <div className="relative">
                   <FiMail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -129,7 +138,9 @@ export default function Register() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Password
+                </span>
                 <div className="relative">
                   <FiLock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -144,7 +155,9 @@ export default function Register() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Confirm password</span>
+                <span className="mb-2 block text-sm font-medium text-slate-700">
+                  Confirm password
+                </span>
                 <div className="relative">
                   <FiLock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
@@ -163,14 +176,17 @@ export default function Register() {
                 disabled={loading}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3.5 font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
               >
-                {loading ? "Creating account..." : "Create account"}
+                {loading ? 'Creating account...' : 'Create account'}
                 {!loading && <FiArrowRight />}
               </button>
             </form>
 
             <p className="mt-6 text-center text-sm text-slate-600">
-              Already have an account?{" "}
-              <Link to="/" className="font-semibold text-emerald-700 hover:text-emerald-600">
+              Already have an account?{' '}
+              <Link
+                to="/"
+                className="font-semibold text-emerald-700 hover:text-emerald-600"
+              >
                 Sign in
               </Link>
             </p>

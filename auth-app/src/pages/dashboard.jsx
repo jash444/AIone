@@ -1,61 +1,61 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard() {
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(localStorage.getItem('user'));
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/");
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('/');
   };
 
   const stats = [
     {
-      label: "Resume score",
-      value: "86%",
-      hint: "Strong keyword coverage",
+      label: 'Resume score',
+      value: '86%',
+      hint: 'Strong keyword coverage',
     },
     {
-      label: "Matched skills",
-      value: "18",
-      hint: "From your latest upload",
+      label: 'Matched skills',
+      value: '18',
+      hint: 'From your latest upload',
     },
     {
-      label: "Ready to apply",
-      value: "Yes",
-      hint: "Profile is actionable",
+      label: 'Ready to apply',
+      value: 'Yes',
+      hint: 'Profile is actionable',
     },
   ];
 
   const skills = [
-    "JavaScript",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "TypeScript",
-    "Docker",
+    'JavaScript',
+    'React',
+    'Node.js',
+    'MongoDB',
+    'TypeScript',
+    'Docker',
   ];
 
   const steps = [
-    "Upload a fresh PDF resume to extract your latest skills.",
-    "Review the matched skill list and improve weak keywords.",
-    "Use the Job Matching module to rank roles by fit score.",
+    'Upload a fresh PDF resume to extract your latest skills.',
+    'Review the matched skill list and improve weak keywords.',
+    'Use the Job Matching module to rank roles by fit score.',
   ];
 
   const activity = [
     {
-      title: "Resume analyzed",
-      detail: "PDF parsed and skills extracted successfully.",
+      title: 'Resume analyzed',
+      detail: 'PDF parsed and skills extracted successfully.',
     },
     {
-      title: "Profile stored",
-      detail: "Resume text saved to MongoDB for later matching.",
+      title: 'Profile stored',
+      detail: 'Resume text saved to MongoDB for later matching.',
     },
     {
-      title: "Next action",
-      detail: "Generate personalized job matches from the saved profile.",
+      title: 'Next action',
+      detail: 'Generate personalized job matches from the saved profile.',
     },
   ];
 
@@ -73,13 +73,14 @@ export default function Dashboard() {
             </h1>
 
             <p className="mt-1 text-sm text-slate-300">
-              Welcome back, {user?.name || "User"}. Your resume pipeline is ready.
+              Welcome back, {user?.name || 'User'}. Your resume pipeline is
+              ready.
             </p>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
-              onClick={() => navigate("/dashboard/upload-resume")}
+              onClick={() => navigate('/dashboard/upload-resume')}
               className="inline-flex items-center justify-center rounded-full bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
             >
               Upload Resume
@@ -115,9 +116,9 @@ export default function Dashboard() {
               </h2>
 
               <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-                Parse PDF resumes, extract marketable skills, and save the result for
-                downstream job matching. This dashboard is the control center for the
-                whole flow.
+                Parse PDF resumes, extract marketable skills, and save the
+                result for downstream job matching. This dashboard is the
+                control center for the whole flow.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -148,12 +149,16 @@ export default function Dashboard() {
               <div className="mt-5 flex items-end justify-between">
                 <div>
                   <p className="text-5xl font-semibold tracking-tight">86</p>
-                  <p className="mt-2 text-sm text-slate-500">Resume readiness score</p>
+                  <p className="mt-2 text-sm text-slate-500">
+                    Resume readiness score
+                  </p>
                 </div>
 
                 <div className="flex h-28 w-28 items-center justify-center rounded-full border-8 border-cyan-100 bg-cyan-50">
                   <div className="text-center">
-                    <p className="text-xs uppercase tracking-[0.2em] text-cyan-700">Fit</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-cyan-700">
+                      Fit
+                    </p>
                     <p className="text-lg font-semibold text-slate-900">High</p>
                   </div>
                 </div>
@@ -230,7 +235,9 @@ export default function Dashboard() {
                   <div className="mt-1 h-3 w-3 rounded-full bg-cyan-300 shadow-[0_0_0_6px_rgba(34,211,238,0.12)]" />
                   <div>
                     <h4 className="font-semibold text-white">{item.title}</h4>
-                    <p className="mt-1 text-sm leading-6 text-slate-300">{item.detail}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-300">
+                      {item.detail}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -247,12 +254,12 @@ export default function Dashboard() {
             </h3>
 
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              The upload flow now parses your PDF, extracts skills, and stores the
-              data for the next AI step.
+              The upload flow now parses your PDF, extracts skills, and stores
+              the data for the next AI step.
             </p>
 
             <button
-              onClick={() => navigate("/dashboard/upload-resume")}
+              onClick={() => navigate('/dashboard/upload-resume')}
               className="mt-6 w-full rounded-2xl bg-slate-950 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               Upload Resume Now
@@ -263,8 +270,8 @@ export default function Dashboard() {
                 Goal
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-700">
-                Build a clean job matching experience that can rank roles and explain
-                why each job is relevant.
+                Build a clean job matching experience that can rank roles and
+                explain why each job is relevant.
               </p>
             </div>
           </div>
