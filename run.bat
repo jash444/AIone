@@ -3,18 +3,18 @@ cd /d "%~dp0"
 
 echo === Installing auth-app (React + Vite) ===
 cd auth-app
-call npm install
+call pnpm install
 cd ..
 
 echo === Installing backend (Express) ===
 cd backend
-call npm install
+call pnpm install
 cd ..
 
 echo.
 echo === Running lint ===
 cd auth-app
-call npm run lint 2>nul
+call pnpm run lint 2>nul
 if %ERRORLEVEL% NEQ 0 echo No lint script
 cd ..
 
@@ -23,8 +23,8 @@ echo ========================================
 echo Starting servers...
 echo ========================================
 echo.
-start "ai-one-backend" cmd /c "cd /d "%~dp0backend" && npm start"
-start "ai-one-frontend" cmd /c "cd /d "%~dp0auth-app" && npm run dev"
+start "ai-one-backend" cmd /c "cd /d "%~dp0backend" && pnpm start"
+start "ai-one-frontend" cmd /c "cd /d "%~dp0auth-app" && pnpm run dev"
 
 echo Frontend: http://localhost:5173
 echo Backend:  http://localhost:3000
