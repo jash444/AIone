@@ -23,8 +23,8 @@ echo ========================================
 echo Starting servers...
 echo ========================================
 echo.
-start "ai-one-backend" cmd /c "cd /d "%~dp0backend" && pnpm start"
-start "ai-one-frontend" cmd /c "cd /d "%~dp0auth-app" && pnpm run dev"
+start "one-ai-backend" cmd /c "cd /d "%~dp0backend" && pnpm start"
+start "one-ai-frontend" cmd /c "cd /d "%~dp0auth-app" && pnpm run dev"
 
 echo Frontend: http://localhost:5173
 echo Backend:  http://localhost:3000

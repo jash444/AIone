@@ -14,8 +14,8 @@ Full-stack AI application with a Vite/React frontend (`auth-app`) and an Express
 ## Setup
 
 ```bash
-git clone https://github.com/jaswanth-geddam/ai-one.git
-cd ai-one
+git clone https://github.com/jaswanth-geddam/one-ai.git
+cd one-ai
 
 cd auth-app && npm install
 cd ../backend && npm install
