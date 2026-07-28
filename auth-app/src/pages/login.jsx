@@ -56,8 +56,8 @@ export default function Login() {
           <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(34,211,238,0.16),rgba(59,130,246,0.08),transparent_60%)]" />
           <div className="relative z-10 flex h-full flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-cyan-300/80">
-                OneAI Access
+              <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-300/90">
+                One AI Resume Matcher
               </p>
               <h1 className="mt-5 max-w-md text-4xl font-semibold tracking-tight sm:text-5xl">
                 Sign in to continue your resume pipeline.

@@ -1,4 +1,6 @@
-# AI One
+# AI One — One AI Resume Matcher
+
+![App Preview](app-preview.png)
 
 Full-stack AI application with a Vite/React frontend (`auth-app`) and an Express backend.
 
